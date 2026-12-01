@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file. See [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/#specification) for commit guidelines.
 
+## [4.1.0](https://github.com/Sofie-Automation/sofie-code-standard-preset/compare/v4.0.4...v4.1.0) (Tue Dec 01 2026)
+
+### Fixes
+
+- allow PSF-2.0 licence, and list MIT allowlist entries explicitly [c67137e](https://github.com/Sofie-Automation/sofie-code-standard-preset/commit/c67137e29bc9b0482f9205c03c17ffb7651c8d9c)
+
+### Features
+
+- switch license check to license-checker-rseidelsohn, add --out option (#58) [75a1c87](https://github.com/Sofie-Automation/sofie-code-standard-preset/commit/75a1c873658fcb5b7cffa248a23177b8f03e6447)
+- sofie-version monorepo changelogs per workspace, and --release-as (#57) [1b27ea3](https://github.com/Sofie-Automation/sofie-code-standard-preset/commit/1b27ea387ccd2effd940bc13ffa7284bc16e6b45)
+
 ## [4.0.4](https://github.com/Sofie-Automation/sofie-code-standard-preset/compare/v4.0.3...v4.0.4) (Thu Nov 19 2026)
 
 ### Fixes
