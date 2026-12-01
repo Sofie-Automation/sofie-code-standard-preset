@@ -75,13 +75,30 @@ const pkgInfo = readPackageUpSync()
 const projectNameAndVersion = `${pkgInfo.packageJson.name}@${pkgInfo.packageJson.version}`
 
 const allowLists = {
-	MIT: 'MIT;BSD;ISC;Apache-2.0;CC0;CC-BY-3.0;CC-BY-4.0;Unlicense;Artistic-2.0;Python-2.0;BlueOak-1.0.0',
-	none: '',
+	MIT: [
+		'MIT',
+		'MIT-0',
+		'ISC',
+		'BSD-2-Clause',
+		'BSD-3-Clause',
+		'0BSD',
+		'Apache-2.0',
+		'CC0',
+		'CC0-1.0',
+		'CC-BY-3.0',
+		'CC-BY-4.0',
+		'Unlicense',
+		'Artistic-2.0',
+		'Python-2.0',
+		'PSF-2.0',
+		'BlueOak-1.0.0',
+	],
+	none: [],
 	// TODO - Add allowList with a list for GPL projects
 }
 
 const useAllowList = cli.flags.allowList || 'MIT'
-let allowList = ''
+let allowList = []
 if (useAllowList === 'none') {
 	allowList = allowLists.none
 } else if (useAllowList === 'MIT') {
@@ -91,8 +108,9 @@ if (useAllowList === 'none') {
 	process.exit(1)
 }
 if (cli.flags.allowLicenses) {
-	allowList += `;${cli.flags.allowLicenses}`
+	allowList.push(cli.flags.allowLicenses)
 }
+allowList = allowList.join(';')
 
 let excludePackages = projectNameAndVersion
 if (cli.flags.allowPackages) {
