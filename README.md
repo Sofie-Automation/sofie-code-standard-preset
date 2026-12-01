@@ -262,6 +262,14 @@ Ensure the following devDependencies are present if using jest:
 
 In a monorepo (a `package.json` with `workspaces`, using yarn v2 or later), every workspace is set to the same version, including the dependencies between them. Workspaces which have a `CHANGELOG.md` committed also get their own changelog, with only the commits which touched that workspace. To give a workspace a changelog, commit an empty `CHANGELOG.md` for it.
 
+## License check
+
+`sofie-licensecheck` checks that all installed dependencies (including devDependencies) use a compatible license. Run `sofie-licensecheck --help` for all options.
+
+In a monorepo, run it from the root of the repository. Workspace dependencies are hoisted to the root `node_modules`, so running it inside a workspace package finds nothing to check. The check fails if any dependency declared in `package.json` is not found, to catch this.
+
+To save the list of found packages and their licenses, pass `--out <file>` and optionally `--format json|csv|markdown|plainVertical`. The file is only written when the check passes.
+
 ## Upgrade
 
 ### v3.x to v4.0
